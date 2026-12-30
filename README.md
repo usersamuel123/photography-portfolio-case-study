@@ -100,3 +100,5 @@ Portfolio case study by **Samuele Giovanni Lana**.
 - [Luxury property design](https://github.com/usersamuel123/luxury-property-design-case-study)
 - [Salon appointment system](https://github.com/usersamuel123/salon-booking-case-study)
 - [CRM workspace](https://github.com/usersamuel123/crm-workspace-case-study)
+
+[All original portfolio projects](https://github.com/usersamuel123/real-estate-platform-case-study/blob/main/PORTFOLIO.md)
