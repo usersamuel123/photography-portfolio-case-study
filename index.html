@@ -1,177 +1,1637 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="it">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Still — an interactive photography portfolio study</title>
-<meta name="description" content="An anonymized interactive editorial photography portfolio with synthetic vector artwork and a demonstration editor.">
-<style>
-:root{--ink:#252c27;--muted:#777d70;--gold:#ab9566;--paper:#f6f5f0;--ivory:#fffdf8;--line:#dedbd1;--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,'Segoe UI',sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:var(--paper);font-family:var(--sans);font-size:14px;min-height:100vh}button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #936d33;outline-offset:3px}button:disabled{cursor:not-allowed;opacity:.5}a{text-decoration:none;color:inherit}button{border:0;background:none}svg{display:block;width:100%;height:100%}.icon{width:18px;height:18px;display:inline-grid;place-items:center}.shell{min-height:100vh;display:grid;grid-template-columns:248px minmax(0,1fr)}.sidebar{position:sticky;top:0;height:100dvh;background:var(--ivory);border-right:1px solid var(--line);padding:42px 28px 25px;display:flex;flex-direction:column;z-index:5}.brand{font-family:var(--serif);font-size:42px;font-weight:400;letter-spacing:-3px;line-height:.9;display:inline-block}.brand-sub{font-size:9px;letter-spacing:.23em;text-transform:uppercase;color:var(--muted);margin:12px 0 0}.sidebar-nav{margin-top:72px;display:flex;flex-direction:column;gap:6px}.nav-label{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}.nav-button{display:flex;align-items:center;justify-content:space-between;text-align:left;width:100%;padding:11px 0;font-size:13px;font-weight:550;color:#686e62;position:relative}.nav-button:hover,.nav-button[aria-current="true"]{color:var(--ink)}.nav-button[aria-current="true"]{font-weight:750;padding-left:17px}.nav-button[aria-current="true"]:before{position:absolute;content:"";left:0;top:50%;width:11px;height:1.5px;background:var(--gold)}.count{font-size:10px;font-weight:400;color:#888e80;margin-left:10px}.divider{height:1px;background:var(--line);margin:25px 0}.sidebar-bottom{margin-top:auto}.small-label{font-size:9px;text-transform:uppercase;letter-spacing:.17em;color:#818778}.demo-label{display:inline-flex;align-items:center;gap:7px;color:#625b4b;font-size:10px;font-weight:600;line-height:1.45;letter-spacing:.03em}.demo-label:before{content:"";width:6px;height:6px;border-radius:50%;background:#a99160;flex-shrink:0}.editor-launch{margin-top:17px;display:inline-flex;gap:9px;align-items:center;padding:11px 0;font-size:12px;border-top:1px solid var(--line);width:100%;text-align:left}.editor-launch:hover{color:#8e754a}.main{min-width:0;padding:52px clamp(35px,5vw,84px) 25px;max-width:1800px;width:100%;margin:0 auto}.topline{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:42px}.eyebrow{font-size:10px;font-weight:700;letter-spacing:.19em;text-transform:uppercase;color:#7a7f72}.topline .demo-label{padding:7px 10px;border:1px solid var(--line);border-radius:1px}.section-title{font-family:var(--serif);font-weight:400;font-size:clamp(43px,6.1vw,92px);letter-spacing:-.06em;line-height:.96;margin:0}.header{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:32px}.header p{max-width:285px;color:var(--muted);font-size:13px;line-height:1.7;margin:12px 0 0}.countline{font-size:10px;color:#777e71;letter-spacing:.16em;white-space:nowrap;margin-bottom:4px}.gallery{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);align-items:end;gap:0;position:relative}.card{width:100%;padding:0;text-align:left;display:block;position:relative;overflow:hidden;border:0;background:#b8beb3;color:#fffcf0;transition:opacity .25s ease}.card:hover .art svg,.card:focus-visible .art svg{transform:scale(1.025)}.card .art{position:absolute;inset:0;overflow:hidden}.card .art svg{transition:transform .65s cubic-bezier(.16,1,.3,1)}.primary{aspect-ratio:1.34;z-index:2;box-shadow:0 10px 38px #1f2c2212}.secondary{aspect-ratio:.63;transform:translate(-3.8%, -6%);width:103.8%;z-index:1;opacity:.95}.card-meta{position:absolute;bottom:0;left:0;right:0;display:flex;align-items:end;justify-content:space-between;padding:27px 27px 24px;background:linear-gradient(transparent,#17201bb5);gap:10px}.card-meta span,.card-meta strong{display:block}.card-meta span{font-size:9px;letter-spacing:.15em;margin-bottom:8px;font-weight:600;text-transform:uppercase}.card-meta strong{font-family:var(--serif);font-size:clamp(21px,2.6vw,42px);font-weight:400;line-height:1.05;letter-spacing:-.04em}.zoom{width:34px;height:34px;border:1px solid #fff9;border-radius:50%;font-size:24px;display:grid!important;place-items:center;line-height:1}.secondary .card-meta{padding:18px}.secondary .card-meta strong{font-size:20px}.secondary .card-meta .zoom{display:none!important}.gallery-tools{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);margin-top:25px;padding-top:20px;gap:15px}.gallery-tools p{font-size:12px;color:var(--muted);margin:0}.arrow-btn{width:43px;height:43px;border:1px solid #ccc9be;border-radius:50%;display:grid;place-items:center;transition:background .2s,color .2s;font-size:21px}.arrow-btn:hover{background:var(--ink);color:var(--ivory)}.arrow-group{display:flex;align-items:center;gap:8px}.pager{margin-right:15px;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}.index-link{font-size:11px;font-weight:650;border-bottom:1px solid var(--gold);padding:5px 0;color:#6b6250}.thumb-area{margin-top:50px;border-top:1px solid var(--line);padding-top:22px}.thumb-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:18px}.thumb-heading h2{margin:0;font:400 25px var(--serif);letter-spacing:-.04em}.thumb-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.thumb{display:block;min-width:0;width:100%;text-align:left;padding:0}.thumb-art{aspect-ratio:1.45;overflow:hidden;position:relative}.thumb[aria-current="true"] .thumb-art:after{content:"";position:absolute;inset:0;border:2px solid #9c8560}.thumb-art svg{transition:transform .5s ease}.thumb:hover svg{transform:scale(1.055)}.thumb-name{display:block;font:400 17px var(--serif);margin-top:7px}.thumb-cat{font-size:9px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;display:block;margin-top:3px}.foot{border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:50px;padding:22px 0;color:var(--muted);font-size:10px}.hidden{display:none!important}.empty{padding:70px 20px;text-align:center;border:1px dashed var(--line);color:var(--muted)}.empty h2{font:400 25px var(--serif);color:var(--ink)}.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(25px,6vw,90px);align-items:center}.about-art{aspect-ratio:.82;overflow:hidden}.copy{font-size:15px;line-height:1.9;color:#62685d}.copy h2{font:400 36px var(--serif);letter-spacing:-.04em;color:var(--ink);margin:0 0 20px}.copy p{margin:0 0 20px}.form-area{max-width:660px;border-top:1px solid var(--line);padding-top:28px}.form-field{margin:0 0 18px}.form-field label{display:block;font-size:10px;letter-spacing:.12em;text-transform:uppercase;font-weight:650;margin-bottom:8px;color:#646b5b}.form-field input,.form-field textarea,.form-field select{appearance:none;display:block;width:100%;border:1px solid #d6d3c8;background:#fffdf8;padding:14px 15px;border-radius:0}.form-field textarea{min-height:130px;resize:vertical}.btn-primary{background:var(--ink);color:var(--ivory);padding:14px 22px;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:12px;font-weight:650;border:1px solid var(--ink);transition:background .2s ease}.btn-primary:hover{background:#46544a}.btn-secondary{padding:10px 14px;border:1px solid var(--line);font-size:11px;font-weight:650;background:var(--ivory)}.btn-secondary:hover{border-color:var(--gold)}.hint{color:var(--muted);font-size:12px;line-height:1.7}.status{margin-top:18px;background:#e5ebe0;padding:12px 15px;color:#3d5540;font-size:13px;display:none}.status.show{display:block}
-dialog{border:none;padding:0;max-width:calc(100vw - 32px);max-height:calc(100dvh - 32px);background:#263029;color:#f6f4eb;box-shadow:0 10px 50px #0007}dialog::backdrop{background:#151c18de;backdrop-filter:blur(6px)}.viewer{width:min(1150px,94vw);max-width:94vw}.viewer-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:16px 21px}.viewer-image{height:min(68dvh,650px);background:#19221b;overflow:hidden}.viewer-image svg{object-fit:contain;max-height:100%;width:100%;height:100%}.viewer-details{display:flex;align-items:center;justify-content:space-between;gap:22px;padding:18px 22px}.viewer-details h2{font:400 29px var(--serif);letter-spacing:-.04em;margin:0 0 8px}.viewer-details span{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#d0cfc2}.viewer-details p{margin:8px 0 0;font-size:12px;color:#d0cfc2}.viewer button{color:var(--ivory)}.viewer .arrow-btn{border-color:#687267}.close{font-size:24px;line-height:1;padding:3px 8px}.close:hover{color:#d5be87}.editor-header h1{font-size:clamp(34px,4.2vw,65px)}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-bottom:25px}.stat{background:var(--ivory);border:1px solid var(--line);padding:18px}.stat-label{color:var(--muted);text-transform:uppercase;font-size:10px;letter-spacing:.1em}.stat-value{display:block;font-family:var(--serif);font-size:39px;margin-top:8px}.editor-tabs{display:flex;flex-wrap:wrap;gap:6px;border-bottom:1px solid var(--line);margin-bottom:24px}.editor-tab{padding:12px 16px;font-weight:650;font-size:12px;color:var(--muted);border-bottom:2px solid transparent}.editor-tab[aria-selected="true"]{color:var(--ink);border-color:var(--gold)}.editor-section h2{font:400 30px var(--serif);margin:0 0 18px;letter-spacing:-.03em}.editor-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.editor-card{background:var(--ivory);border:1px solid var(--line);padding-bottom:13px;min-width:0}.editor-card .art{aspect-ratio:1.5;overflow:hidden}.editor-card-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 12px 0}.editor-card-meta strong{font:400 19px var(--serif);display:block}.editor-card-meta span{font-size:10px;color:var(--muted);display:block;margin:4px 0 0}.delete{font-size:10px;color:#806b5c;text-decoration:underline;padding:7px}.delete:hover{color:#9e3b2a}.editor-add{background:var(--ivory);border:1px dashed #c9c4b8;padding:22px;margin-top:24px}.editor-add h3{margin:0 0 15px;font:400 22px var(--serif)}.add-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px}.editor-controls{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0}.message-row{margin-bottom:12px;padding:20px;background:var(--ivory);border:1px solid var(--line)}.message-header{display:flex;align-items:center;justify-content:space-between;gap:15px}.message-header strong{font:400 21px var(--serif)}.message-row p{line-height:1.6;color:#676e61;margin:12px 0}.unread{border-left:3px solid var(--gold)}.badge{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#827354}.mobile-toggle{display:none}
-@media(min-width:1450px){.main{padding-top:68px}.topline{margin-bottom:58px}.gallery{grid-template-columns:minmax(0,2.2fr) minmax(0,1fr)}}
-@media(max-width:1100px){.shell{grid-template-columns:203px minmax(0,1fr)}.sidebar{padding:35px 22px 22px}.sidebar-nav{margin-top:50px}.main{padding:40px 35px 24px}.secondary .card-meta{display:none}.primary{aspect-ratio:1.2}.secondary{aspect-ratio:.62}.thumb-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:800px){.shell{display:block}.sidebar{position:relative;height:auto;padding:17px 22px 0;border-right:none;border-bottom:1px solid var(--line);display:block}.brand{font-size:32px}.brand-sub{font-size:8px;margin:7px 0 0}.sidebar-nav{display:flex;flex-direction:row;gap:17px;margin-top:17px;overflow-x:auto;scrollbar-width:thin;padding-bottom:7px;align-items:center}.sidebar-nav .divider,.sidebar-nav .nav-label,.nav-button .count{display:none}.nav-button{white-space:nowrap;width:auto;padding:7px 0;font-size:12px}.nav-button[aria-current="true"]{padding-left:0;border-bottom:1px solid var(--gold)}.nav-button[aria-current="true"]:before{display:none}.sidebar-bottom{position:absolute;right:22px;top:20px}.sidebar-bottom .demo-label{display:none}.editor-launch{margin:0;border:0;padding:9px 0}.main{padding:30px 22px 14px}.topline{margin-bottom:34px;gap:8px}.topline .demo-label{font-size:9px;max-width:200px}.header{align-items:flex-end;margin-bottom:23px}.header p{font-size:12px}.section-title{font-size:clamp(40px,10vw,62px)}.header .countline{display:none}.gallery{display:block}.primary{aspect-ratio:1.15}.secondary{display:none}.card-meta{padding:18px 20px}.thumb-area{margin-top:32px}.thumb-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.split{grid-template-columns:1fr;gap:22px}.about-art{aspect-ratio:1.2}.foot{margin-top:35px}.editor-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.add-grid{grid-template-columns:1fr 1fr}.add-grid>div:first-child{grid-column:span 2}.gallery-tools p{display:none}.viewer-details h2{font-size:25px}.viewer-image{height:min(58dvh,520px)}}
-@media(max-width:440px){.main{padding-inline:16px}.sidebar{padding-inline:16px}.sidebar-bottom{right:16px}.topline .eyebrow{font-size:9px;max-width:85px}.section-title{font-size:45px}.primary{aspect-ratio:.9}.card-meta strong{font-size:25px}.thumb-name{font-size:15px}.foot{flex-wrap:wrap}.stats{gap:7px}.stat{padding:11px}.stat-label{font-size:8px}.stat-value{font-size:30px}.editor-card-meta{padding:8px;display:block}.editor-card-meta strong{font-size:16px}.viewer-details{display:block}.viewer-details .arrow-group{margin-top:12px}.viewer-bar{padding:10px 15px}.viewer-image{height:48dvh}.viewer-details{padding:14px 15px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
-</style>
+    <meta name="referrer" content="no-referrer">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fabio Danese — Photography Portfolio — Prototipo non ufficiale</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --noir: #0d0d0d;
+            --charcoal: #1a1a1a;
+            --graphite: #2d2d2d;
+            --steel: #4a4a4a;
+            --silver: #888888;
+            --fog: #c8c8c8;
+            --pearl: #f5f5f5;
+            --ivory: #fefefe;
+            --gold: #c9a961;
+            --bronze: #8b7355;
+        }
+
+        html, body {
+            height: 100%;
+            overflow: hidden;
+            font-family: 'Inter', sans-serif;
+            background: var(--pearl);
+            color: var(--noir);
+        }
+
+        /* Grain texture */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.015'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .container {
+            height: 100vh;
+            width: 100vw;
+            display: grid;
+            grid-template-columns: 320px 1fr;
+            gap: 0;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            background: var(--ivory);
+            border-right: 1px solid rgba(13, 13, 13, 0.08);
+            display: flex;
+            flex-direction: column;
+            padding: 3rem 2.5rem;
+            position: relative;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 500;
+            margin-bottom: 4rem;
+            letter-spacing: 0.5px;
+        }
+
+        .navigation {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+        }
+
+        .nav-section {
+            margin-bottom: 3rem;
+        }
+
+        .nav-label {
+            font-size: 0.65rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--silver);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .nav-items {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .nav-item {
+            cursor: pointer;
+            padding: 0.8rem 0;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            border-left: 2px solid transparent;
+            padding-left: 1.2rem;
+        }
+
+        .nav-item-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: var(--steel);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            letter-spacing: -0.3px;
+        }
+
+        .nav-item:hover .nav-item-name {
+            color: var(--noir);
+            transform: translateX(8px);
+        }
+
+        .nav-item.active {
+            border-left-color: var(--gold);
+        }
+
+        .nav-item.active .nav-item-name {
+            color: var(--noir);
+            font-weight: 600;
+            font-size: 1.65rem;
+        }
+
+        .nav-count {
+            font-size: 0.7rem;
+            color: var(--fog);
+            margin-top: 0.3rem;
+            letter-spacing: 0.5px;
+        }
+
+        .sidebar-footer {
+            padding-top: 2rem;
+            border-top: 1px solid rgba(13, 13, 13, 0.06);
+            display: flex;
+            gap: 1rem;
+        }
+
+        .arrow-btn {
+            width: 42px;
+            height: 42px;
+            border: 1px solid var(--fog);
+            background: transparent;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.1rem;
+            color: var(--steel);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .arrow-btn:hover {
+            background: var(--noir);
+            color: white;
+            border-color: var(--noir);
+            transform: translateY(-2px);
+        }
+
+        /* Main Content */
+        .main-content {
+            background: var(--pearl);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Header */
+        .header {
+            padding: 3rem 4rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .page-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 5rem;
+            font-weight: 600;
+            letter-spacing: -2px;
+            line-height: 1;
+        }
+
+        .pagination {
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .page-current {
+            font-size: 4rem;
+            font-weight: 500;
+            color: var(--noir);
+        }
+
+        .page-separator {
+            font-size: 2.5rem;
+            color: var(--fog);
+        }
+
+        .page-total {
+            font-size: 2.5rem;
+            color: var(--fog);
+        }
+
+        /* Content Area */
+        .content-area {
+            flex: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 4rem 4rem;
+        }
+
+        /* Gallery View */
+        .gallery-view {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 3rem;
+            position: relative;
+        }
+
+        .main-image-card {
+            width: 1100px;
+            height: 700px;
+            background: transparent;
+            box-shadow: none;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: pointer;
+        }
+
+        .main-image-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .card-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .main-image-card:hover .card-image {
+            transform: scale(1.08);
+        }
+
+        .card-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .main-image-card:hover .card-overlay {
+            opacity: 1;
+        }
+
+        .card-info {
+            position: absolute;
+            bottom: 35px;
+            left: 35px;
+            right: 35px;
+            z-index: 2;
+        }
+
+        .project-meta {
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-start;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .main-image-card:hover .project-meta {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .project-info-left {
+            flex: 1;
+        }
+
+        .project-category {
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        .photographer-badge {
+            display: none;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            padding: 1rem 1.8rem;
+            border-radius: 50px;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .photographer-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--bronze);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-family: 'Cormorant Garamond', serif;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .photographer-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--noir);
+        }
+
+        .secondary-image-card {
+            width: 520px;
+            height: 700px;
+            background: transparent;
+            box-shadow: none;
+            position: absolute;
+            right: 4rem;
+            top: -20px;
+            overflow: hidden;
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: pointer;
+        }
+
+        .secondary-image-card:hover {
+            transform: translateY(-8px);
+        }
+
+        /* Info View */
+        .info-view {
+            width: 100%;
+            height: 100%;
+            display: none;
+            overflow-y: auto;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .info-view.active {
+            display: block;
+        }
+
+        .info-container {
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 2rem 0;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 4rem;
+            align-items: start;
+        }
+
+        .about-image-wrapper {
+            position: relative;
+        }
+
+        .about-image {
+            width: 280px;
+            height: 280px;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.15);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .about-image::after {
+            content: '';
+            position: absolute;
+            top: -15px;
+            right: -15px;
+            width: 100%;
+            height: 100%;
+            border: 2px solid var(--gold);
+            border-radius: 4px;
+        }
+
+        .about-text h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            font-weight: 500;
+            margin-bottom: 2rem;
+            line-height: 1.1;
+        }
+
+        .about-text p {
+            font-size: 1.05rem;
+            line-height: 1.9;
+            color: var(--steel);
+            margin-bottom: 1.5rem;
+            font-weight: 300;
+        }
+
+        .about-text p strong {
+            color: var(--noir);
+            font-weight: 500;
+        }
+
+        /* Contact Section */
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 4rem;
+        }
+
+        .contact-intro h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .contact-intro p {
+            font-size: 1.05rem;
+            line-height: 1.9;
+            color: var(--steel);
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .contact-label {
+            font-size: 0.7rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--silver);
+            font-weight: 500;
+        }
+
+        .contact-value {
+            font-size: 1.1rem;
+            color: var(--noir);
+            font-weight: 400;
+        }
+
+        .contact-value a {
+            color: var(--noir);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-value a:hover {
+            color: var(--gold);
+        }
+
+        .contact-form {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 4px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.75rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--steel);
+            margin-bottom: 0.8rem;
+            font-weight: 500;
+        }
+
+        .form-input,
+        .form-textarea {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            border: 1px solid rgba(13, 13, 13, 0.1);
+            background: var(--pearl);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            color: var(--noir);
+            transition: all 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .form-input:focus,
+        .form-textarea:focus {
+            outline: none;
+            border-color: var(--gold);
+            background: white;
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 140px;
+        }
+
+        .form-button {
+            width: 100%;
+            padding: 1.2rem;
+            background: var(--noir);
+            color: white;
+            border: none;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            border-radius: 2px;
+        }
+
+        .form-button:hover {
+            background: var(--gold);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Collaborations Section */
+        .collaborations-content {
+            text-align: center;
+        }
+
+        .collaborations-content h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .collaborations-content .subtitle {
+            font-size: 1.05rem;
+            color: var(--steel);
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        .clients-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .client-card {
+            background: white;
+            padding: 2.5rem 1.5rem;
+            border-radius: 4px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .client-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+        }
+
+        .client-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--noir);
+        }
+
+        .testimonial {
+            max-width: 700px;
+            margin: 0 auto;
+            padding: 3rem;
+            background: white;
+            border-radius: 4px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+        }
+
+        .testimonial-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-style: italic;
+            line-height: 1.7;
+            color: var(--graphite);
+            margin-bottom: 1.5rem;
+        }
+
+        .testimonial-author {
+            font-size: 0.85rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--silver);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .main-image-card,
+        .secondary-image-card {
+            animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .secondary-image-card {
+            animation-delay: 0.2s;
+        }
+
+        /* Lightbox Modal */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 10000;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+            animation: fadeInLightbox 0.3s ease;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        @keyframes fadeInLightbox {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .lightbox-content {
+            max-width: 95vw;
+            max-height: 95vh;
+            position: relative;
+            animation: scaleIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes scaleIn {
+            from {
+                transform: scale(0.9);
+                opacity: 0;
+            }
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .lightbox-content img {
+            max-width: 100%;
+            max-height: 95vh;
+            object-fit: contain;
+            box-shadow: 0 50px 150px rgba(0, 0, 0, 0.5);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: -50px;
+            right: 0;
+            background: white;
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--noir);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 10001;
+        }
+
+        .lightbox-close:hover {
+            background: var(--gold);
+            transform: rotate(90deg);
+        }
+
+        /* Responsive */
+        @media (max-width: 1600px) {
+            .main-image-card {
+                width: 900px;
+                height: 600px;
+            }
+
+            .secondary-image-card {
+                width: 450px;
+                height: 600px;
+            }
+        }
+
+        @media (max-width: 1400px) {
+            .main-image-card {
+                width: 750px;
+                height: 500px;
+            }
+
+            .secondary-image-card {
+                width: 400px;
+                height: 540px;
+            }
+
+            .clients-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .container {
+                grid-template-columns: 280px 1fr;
+            }
+
+            .main-image-card {
+                width: 650px;
+                height: 450px;
+            }
+
+            .secondary-image-card {
+                display: none;
+            }
+
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            .container {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto 1fr;
+                height: 100vh;
+                height: 100dvh;
+            }
+
+            .sidebar {
+                padding: 1.5rem 2rem;
+                border-right: none;
+                border-bottom: 1px solid rgba(13, 13, 13, 0.08);
+                overflow-x: auto;
+                overflow-y: hidden;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+
+            .sidebar::-webkit-scrollbar {
+                display: none;
+            }
+
+            .logo {
+                margin-bottom: 1.5rem;
+                font-size: 1.5rem;
+            }
+
+            .navigation {
+                flex-direction: row;
+                overflow-x: auto;
+                overflow-y: hidden;
+                gap: 2rem;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+            }
+
+            .navigation::-webkit-scrollbar {
+                display: none;
+            }
+
+            .nav-section {
+                margin-bottom: 0;
+                min-width: fit-content;
+            }
+
+            .nav-items {
+                flex-direction: row;
+                gap: 1.5rem;
+            }
+
+            .nav-item {
+                white-space: nowrap;
+                padding: 0.6rem 0;
+                border-left: none;
+                padding-left: 0;
+            }
+
+            .nav-item-name {
+                font-size: 1.2rem;
+            }
+
+            .nav-item.active .nav-item-name {
+                font-size: 1.4rem;
+                transform: scale(1.05);
+            }
+
+            .clients-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .header {
+                padding: 2rem;
+            }
+
+            .content-area {
+                padding: 2rem;
+                overflow-y: auto;
+                overflow-x: hidden;
+                -webkit-overflow-scrolling: touch;
+            }
+
+            .main-image-card {
+                width: 95%;
+                max-width: 700px;
+                height: 500px;
+                margin: 0 auto;
+            }
+
+            .page-title {
+                font-size: 3.5rem;
+            }
+
+            .sidebar-footer {
+                display: none;
+            }
+
+            .info-container {
+                padding: 1rem 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                height: 100vh;
+                height: 100dvh;
+            }
+
+            .sidebar {
+                padding: 1.2rem 1.5rem;
+            }
+
+            .logo {
+                font-size: 1.3rem;
+                margin-bottom: 1rem;
+            }
+
+            .page-title {
+                font-size: 2.2rem;
+            }
+
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.8rem;
+                padding: 1.5rem;
+            }
+
+            .pagination {
+                align-self: flex-end;
+            }
+
+            .page-current {
+                font-size: 2rem;
+            }
+
+            .page-separator,
+            .page-total {
+                font-size: 1.5rem;
+            }
+
+            .main-image-card {
+                width: 100%;
+                height: 400px;
+                margin: 0 auto;
+            }
+
+            .content-area {
+                padding: 1.5rem;
+                overflow-y: auto;
+                overflow-x: hidden;
+            }
+
+            .clients-grid {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+
+            .about-content {
+                gap: 2rem;
+            }
+
+            .about-image-wrapper {
+                text-align: center;
+            }
+
+            .about-image {
+                width: 220px;
+                height: 220px;
+                margin: 0 auto;
+                position: relative;
+            }
+
+            .about-image::after {
+                display: none;
+            }
+
+            .about-text h2,
+            .contact-intro h2,
+            .collaborations-content h2 {
+                font-size: 2.2rem;
+            }
+
+            .about-text p,
+            .contact-intro p {
+                font-size: 0.95rem;
+                line-height: 1.7;
+            }
+
+            .contact-content {
+                gap: 2rem;
+            }
+
+            .contact-form {
+                padding: 1.5rem;
+            }
+
+            .lightbox-close {
+                top: 10px;
+                right: 10px;
+            }
+
+            .nav-label {
+                font-size: 0.6rem;
+                margin-bottom: 0.8rem;
+                letter-spacing: 1.5px;
+            }
+
+            .nav-count {
+                font-size: 0.65rem;
+                display: none;
+            }
+
+            .nav-item {
+                padding: 0.5rem 0;
+            }
+
+            .nav-item-name {
+                font-size: 1.1rem;
+            }
+
+            .nav-item.active .nav-item-name {
+                font-size: 1.25rem;
+                transform: scale(1.05);
+            }
+
+            .client-card {
+                padding: 2rem 1.5rem;
+            }
+
+            .client-name {
+                font-size: 1.4rem;
+            }
+
+            .testimonial {
+                padding: 2rem;
+            }
+
+            .testimonial-text {
+                font-size: 1.3rem;
+            }
+
+            .info-container {
+                padding: 0.5rem 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                height: 100vh;
+                height: 100dvh;
+            }
+
+            .sidebar {
+                padding: 1rem 1.2rem;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+                margin-bottom: 0.8rem;
+            }
+
+            .page-title {
+                font-size: 1.8rem;
+                letter-spacing: -1px;
+            }
+
+            .header {
+                padding: 1.2rem;
+            }
+
+            .content-area {
+                padding: 1.2rem;
+                overflow-y: auto;
+                overflow-x: hidden;
+            }
+
+            .main-image-card {
+                height: 350px;
+                width: 100%;
+            }
+
+            .nav-item {
+                padding: 0.4rem 0;
+            }
+
+            .nav-item-name {
+                font-size: 1rem;
+            }
+
+            .nav-item.active .nav-item-name {
+                font-size: 1.15rem;
+                transform: scale(1.05);
+            }
+
+            .nav-label {
+                font-size: 0.55rem;
+                margin-bottom: 0.6rem;
+            }
+
+            .about-text h2,
+            .contact-intro h2,
+            .collaborations-content h2 {
+                font-size: 1.8rem;
+                line-height: 1.2;
+            }
+
+            .about-text p,
+            .contact-intro p {
+                font-size: 0.9rem;
+                line-height: 1.6;
+            }
+
+            .about-image {
+                width: 180px;
+                height: 180px;
+                position: relative;
+            }
+
+            .about-image::after {
+                display: none;
+            }
+
+            .client-card {
+                padding: 1.8rem 1rem;
+            }
+
+            .client-name {
+                font-size: 1.2rem;
+            }
+
+            .page-current {
+                font-size: 1.8rem;
+            }
+
+            .page-separator,
+            .page-total {
+                font-size: 1.3rem;
+            }
+
+            .testimonial {
+                padding: 1.5rem;
+            }
+
+            .testimonial-text {
+                font-size: 1.1rem;
+                line-height: 1.6;
+            }
+
+            .form-input,
+            .form-textarea {
+                font-size: 0.9rem;
+                padding: 0.9rem 1rem;
+            }
+
+            .contact-details {
+                gap: 1.2rem;
+            }
+
+            .contact-value {
+                font-size: 1rem;
+            }
+
+            .info-container {
+                padding: 0.5rem 0;
+            }
+        }
+
+        /* Touch devices - disabilita hover */
+        @media (hover: none) and (pointer: coarse) {
+            .nav-item:hover .nav-item-name {
+                transform: none;
+                color: var(--steel);
+            }
+
+            .main-image-card:hover,
+            .secondary-image-card:hover {
+                transform: none;
+            }
+
+            .main-image-card:hover .card-image {
+                transform: none;
+            }
+        }
+    </style>
 </head>
 <body>
-<div class="shell">
-<aside class="sidebar">
- <a href="#gallery" id="home" aria-label="Still demo, home"><span class="brand">STILL.</span><p class="brand-sub">A visual journal</p></a>
- <nav class="sidebar-nav" aria-label="Portfolio navigation">
-  <p class="nav-label">Collections</p>
-  <button class="nav-button category" data-category="All" aria-current="true">Selected work <span class="count" id="count-all">08</span></button>
-  <button class="nav-button category" data-category="Land &amp; light">Land &amp; light <span class="count" id="count-land">03</span></button>
-  <button class="nav-button category" data-category="Built forms">Built forms <span class="count" id="count-built">03</span></button>
-  <button class="nav-button category" data-category="Studies">Studies <span class="count" id="count-study">02</span></button>
-  <div class="divider"></div>
-  <p class="nav-label">Studio</p>
-  <button class="nav-button" data-view="about">About</button>
-  <button class="nav-button" data-view="contact">Contact</button>
- </nav>
- <div class="sidebar-bottom">
-  <span class="demo-label">Anonymized interactive demo<br>• Synthetic content</span>
-  <button class="editor-launch" data-view="editor">Editor workspace <span aria-hidden="true">↗</span></button>
- </div>
-</aside>
-<main class="main" id="main">
- <div class="topline"><span class="eyebrow">Editorial interface study / 01</span><span class="demo-label">Anonymized interactive demo • Synthetic content</span></div>
- <section id="gallery" aria-labelledby="galleryTitle">
-  <header class="header"><div><h1 class="section-title" id="galleryTitle">Selected work.</h1><p id="galleryIntro">An exploration of quiet places, materials and light.</p></div><span class="countline" id="headerCount" aria-live="polite">01 / 08</span></header>
-  <div id="galleryEmpty" class="empty hidden"><h2>No studies in this collection.</h2><p>Select another category or restore examples in the editor.</p><button class="btn-primary" data-view="editor">Open editor</button></div>
-  <div id="galleryContent">
-   <div class="gallery">
-    <button class="card primary" id="primaryCard" aria-label="Open featured study"><span class="art" id="primaryArt"></span><span class="card-meta"><span><span id="primaryCat"></span><strong id="primaryTitle"></strong></span><span class="zoom" aria-hidden="true">+</span></span></button>
-    <button class="card secondary" id="secondaryCard" aria-label="Open next study"><span class="art" id="secondaryArt"></span><span class="card-meta"><span><span id="secondaryCat"></span><strong id="secondaryTitle"></strong></span></span></button>
-   </div>
-   <div class="gallery-tools"><p>Curated collection · original vector art, not photography</p><button class="index-link" id="indexLink">View collection index ↓</button><div class="arrow-group"><span class="pager" id="pager">01 / 08</span><button class="arrow-btn" id="prev" aria-label="Previous study">←</button><button class="arrow-btn" id="next" aria-label="Next study">→</button></div></div>
-   <div class="thumb-area" id="collectionIndex"><div class="thumb-heading"><h2>Collection index</h2><span class="small-label" id="thumbCount"></span></div><div class="thumb-grid" id="thumbGrid"></div></div>
-  </div>
- </section>
- <section id="about" class="hidden" aria-labelledby="aboutTitle">
-  <header class="header"><div><h1 class="section-title" id="aboutTitle">Quiet frames.</h1><p>A visual approach to light, texture and composition.</p></div></header>
-  <div class="split"><div class="about-art" id="aboutArt"></div><div class="copy"><h2>A slower way of seeing.</h2><p>This fictional studio is an example of an editorial-first photography interface. Space, contrast and typography support the images instead of competing with them.</p><p>The visual series is composed of original synthetic vector illustrations. No actual photographer's identity or client media is included.</p><button class="btn-primary" data-category="All">Explore selected work →</button></div></div>
- </section>
- <section id="contact" class="hidden" aria-labelledby="contactTitle">
-  <header class="header"><div><h1 class="section-title" id="contactTitle">Start a dialogue.</h1><p>Explore a contact journey without sharing real personal information.</p></div></header>
-  <div class="form-area"><p class="hint">Demonstration only. The form does not send anything over the network. Please use fictional information; you can also insert an example inquiry with one click.</p>
-  <form id="contactForm"><div class="form-field"><label for="contactName">Example name</label><input id="contactName" placeholder="Sample visitor" maxlength="60" required></div><div class="form-field"><label for="contactEmail">Example email</label><input id="contactEmail" type="email" placeholder="visitor@example.test" required></div><div class="form-field"><label for="contactMessage">Example message</label><textarea id="contactMessage" placeholder="I'd like to discuss a visual study…" maxlength="500" required></textarea></div><div class="editor-controls"><button type="submit" class="btn-primary">Simulate inquiry →</button><button type="button" class="btn-secondary" id="fillExample">Fill sample details</button></div></form><div class="status" id="contactStatus" role="status">Sample inquiry created for this browser session. Nothing has been sent.</div></div>
- </section>
- <section id="editor" class="hidden" aria-labelledby="editorTitle">
-  <header class="header editor-header"><div><h1 class="section-title" id="editorTitle">Editor workspace.</h1><p>Gallery and inquiry management concept with fictional, browser-local state.</p></div><button class="btn-secondary" data-category="All">Return to portfolio</button></header>
-  <div class="stats"><div class="stat"><span class="stat-label">Gallery assets</span><strong class="stat-value" id="statWorks">08</strong></div><div class="stat"><span class="stat-label">Collections</span><strong class="stat-value" id="statCats">03</strong></div><div class="stat"><span class="stat-label">Unread inquiries</span><strong class="stat-value" id="statInquiries">02</strong></div></div>
-  <div class="editor-tabs" role="tablist" aria-label="Editor views"><button id="galleryTab" class="editor-tab" role="tab" aria-selected="true" aria-controls="editorGalleryPanel">Gallery</button><button id="inquiryTab" class="editor-tab" role="tab" aria-selected="false" aria-controls="editorInquiryPanel">Inquiries</button></div>
-  <div id="editorGalleryPanel" class="editor-section" role="tabpanel" aria-labelledby="galleryTab"><h2>Gallery inventory</h2><div class="editor-gallery" id="editorGrid"></div>
-   <form class="editor-add" id="editorAdd"><h3>Add a synthetic artwork</h3><p class="hint">Select one of the original vector compositions, choose a category and give this example a label. Changes stay within the current session.</p><div class="add-grid"><div class="form-field"><label for="newTitle">Example title</label><input id="newTitle" required maxlength="45" placeholder="A new study"></div><div class="form-field"><label for="newCat">Collection</label><select id="newCat"><option>Land &amp; light</option><option>Built forms</option><option>Studies</option></select></div><div class="form-field"><label for="newArt">Vector artwork</label><select id="newArt"><option value="land">Landscape</option><option value="built">Architecture</option><option value="abstract">Abstract form</option></select></div></div><button class="btn-primary" type="submit">Add example to gallery</button></form>
-  </div>
-  <div id="editorInquiryPanel" class="editor-section hidden" role="tabpanel" aria-labelledby="inquiryTab"><h2>Sample inquiries</h2><div id="inquiryList"></div></div><div class="editor-controls"><button id="resetDemo" class="btn-secondary">Reset synthetic demo</button></div><p class="hint">No real account, sign-in or management service is involved. Reloading restores the default examples. The demo has no network submission or backend.</p><div class="status" id="editorStatus" role="status"></div>
- </section>
- <footer class="foot"><span>STILL. · An original interface reconstruction with fictional content.</span><span>Portfolio study by Samuele Giovanni Lana.</span></footer>
-</main>
-</div>
-<dialog id="viewer" class="viewer" aria-labelledby="viewerTitle">
- <div class="viewer-bar"><span class="eyebrow" style="color:#d0cfc2">Image viewer / synthetic art</span><button class="close" id="closeViewer" aria-label="Close image viewer">×</button></div>
- <div class="viewer-image" id="viewerImage"></div>
- <div class="viewer-details"><div><span id="viewerCat"></span><h2 id="viewerTitle"></h2><p id="viewerDescription"></p></div><div class="arrow-group"><span class="pager" id="viewerPager" aria-live="polite" style="color:#d0cfc2"></span><button class="arrow-btn" id="viewerPrev" aria-label="Previous image">←</button><button class="arrow-btn" id="viewerNext" aria-label="Next image">→</button></div></div>
-</dialog>
-<script>
-(()=>{'use strict';
-const $=id=>document.getElementById(id);
-const catalog=[
-{id:1,title:'The tide between',category:'Land & light',type:'land',tone:0,description:'A progression of distant ridgelines gives depth to an invented coastal landscape.'},
-{id:2,title:'Quiet geometry',category:'Built forms',type:'built',tone:0,description:'Plane, opening and shadow meet in a composition of abstract architecture.'},
-{id:3,title:'Soft horizon',category:'Land & light',type:'land',tone:1,description:'Muted light and a succession of forms describe an imagined horizon.'},
-{id:4,title:'Threshold',category:'Built forms',type:'built',tone:1,description:'An invented interior framed by repeated architectural intervals.'},
-{id:5,title:'Simple forms',category:'Studies',type:'abstract',tone:0,description:'A balance of curved and angular shapes in a restrained tonal composition.'},
-{id:6,title:'The north field',category:'Land & light',type:'land',tone:2,description:'A layered study of topography, depth and a distant source of light.'},
-{id:7,title:'Intervals',category:'Built forms',type:'built',tone:2,description:'Repeated planes and shadows form an abstract built environment.'},
-{id:8,title:'An arrangement',category:'Studies',type:'abstract',tone:1,description:'A fictional studio composition built from overlapping silhouettes.'}];
-const defaultInquiries=[{id:1,title:'Editorial series inquiry',message:'An invented visitor asks about a possible visual project.',read:false},{id:2,title:'Collection print inquiry',message:'An invented visitor asks whether a print series might exist.',read:false}];
-let works=copy(catalog), inquiries=copy(defaultInquiries), category='All', selected=0, view='gallery', editorTab='gallery', modalIndex=0, modalItems=[], originFocus=null, counter=100, svgId=0;
-function copy(x){return JSON.parse(JSON.stringify(x))}
-function fmt(n){return String(n).padStart(2,'0')}
-function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c])}
-function list(){return category==='All'?works:works.filter(w=>w.category===category)}
-function art(item, fit='slice'){
- const n=++svgId, type=item.type, tone=item.tone||0;
- const landPal=[['#d9d8d0','#a4aaa2','#78847c','#5e746b','#425a4e','#253d34','#91a097'],['#e1d4b8','#b9ac8e','#9e9a80','#7e8872','#626f57','#424d3f','#c4bb9c'],['#a8b8c2','#83999f','#657f7e','#48666a','#345554','#253b3e','#96a9b0']];
- const builtPal=[['#c2baa4','#e5dac0','#837d6d','#f1e7cd','#9b8a6f'],['#cbc1b8','#e7d8c6','#86796f','#f4e3d6','#90817a'],['#acb8b2','#cbd7d1','#62726f','#e3e7d7','#53665e']];
- const absPal=[['#a3aba2','#d1d1bb','#6e8375','#344d42','#e0dfd0'],['#c4b6a9','#d9c6aa','#9c846f','#4e5143','#efe4cc']];
- const pal=type==='land'?landPal[tone%3]:type==='built'?builtPal[tone%3]:absPal[tone%2];
- const [a,b,c,d,e,f,g]=pal;
- let inner='';
- if(type==='land'){inner='<rect width="900" height="650" fill="url(#grad'+n+')"/><circle cx="'+(595-tone*60)+'" cy="'+(155+tone*12)+'" r="67" fill="#ede8d3" opacity=".65"/><path d="M0 320L112 280 230 180 345 279 449 232 534 282 629 200 761 248 900 163V650H0Z" fill="'+b+'"/><path d="M0 373L99 306 194 288 282 334 389 253 481 344 580 315 715 267 900 313V650H0Z" fill="'+c+'"/><path d="M0 406L140 343 247 379 354 346 465 403 582 342 712 378 900 311V650H0Z" fill="'+d+'"/><path d="M0 437Q100 399 230 427T445 426T648 423T900 401V650H0Z" fill="'+g+'"/><path d="M0 479L37 445 105 452 154 426 235 456 320 441 382 465 456 449 520 478 570 459 622 470 704 429 788 415 900 418V650H0Z" fill="'+e+'"/><path d="M0 536L73 488 130 501 202 487 272 522 329 487 388 526 450 512 497 547 592 508 647 517 703 483 804 502 900 467V650H0Z" fill="'+f+'"/><g stroke="#e8e4cc" stroke-width="1" opacity=".28"><path d="M46 451h148M90 467h205M160 485h145M430 468h118M552 489h187M630 453h143M771 438h93M352 492h128M280 508h67"/></g>'}
- else if(type==='built'){inner='<rect width="900" height="650" fill="'+a+'"/><path d="M0 0H712L900 100V650H0Z" fill="url(#grad'+n+')"/><path d="M70 46L572 0H900V650H575V344L350 290V650H70Z" fill="'+b+'"/><path d="M160 467V107L520 48V365L780 407V650H638V445L339 388V650H160Z" fill="'+c+'"/><path d="M193 118L493 67V345L193 391Z" fill="'+a+'"/><path d="M554 23L650 0H900V650H727V292L554 267Z" fill="'+d+'"/><path d="M0 490L160 440 900 570V650H0Z" fill="'+e+'"/><path d="M0 543L900 604M58 495L310 650M228 485L595 650M612 513L784 650" stroke="#e2d4b0" stroke-width="2" opacity=".55"/>'}
- else{inner='<rect width="900" height="650" fill="url(#grad'+n+')"/><ellipse cx="'+(475+tone*70)+'" cy="320" rx="285" ry="252" fill="'+b+'"/><ellipse cx="'+(550-tone*50)+'" cy="365" rx="210" ry="190" fill="'+c+'"/><path d="M0 650L432 310 820 650Z" fill="'+d+'"/><path d="M121 0h8v650h-8zM807 0h2v650h-2z" fill="'+e+'" opacity=".65"/><circle cx="727" cy="156" r="49" fill="'+e+'" opacity=".9"/>'}
- return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 650" preserveAspectRatio="xMidYMid '+fit+'" aria-hidden="true" focusable="false"><defs><linearGradient id="grad'+n+'" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+a+'"/><stop offset="1" stop-color="'+c+'"/></linearGradient><pattern id="grain'+n+'" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 0h1v1H0zM3 3h1v1H3z" fill="#fff" opacity=".13"/></pattern></defs>'+inner+'<rect width="900" height="650" fill="url(#grain'+n+')" opacity=".4"/></svg>'
-}
-function updateCounts(){
- const pairs=[['count-all','All'],['count-land','Land & light'],['count-built','Built forms'],['count-study','Studies']];pairs.forEach(([id,c])=>{$(id).textContent=fmt(c==='All'?works.length:works.filter(w=>w.category===c).length)});
-}
-function show(nextView, resetScroll=true){
- view=nextView;['gallery','about','contact','editor'].forEach(v=>$(v).classList.toggle('hidden',v!==view));
- document.querySelectorAll('.sidebar-nav .nav-button').forEach(b=>b.setAttribute('aria-current',String(view==='gallery'?b.dataset.category===category:b.dataset.view===view)));
- if(view==='gallery')renderGallery(); if(view==='editor')renderEditor();
- if(resetScroll)window.scrollTo({top:0,behavior:'auto'});
-}
-function selectCategory(c){category=c;selected=0;show('gallery')}
-function galleryStep(delta){let all=list();if(all.length){selected=(selected+delta+all.length)%all.length;renderGallery()}}
-function renderGallery(){
- const all=list();if(selected>=all.length)selected=Math.max(0,all.length-1);
- $('galleryTitle').textContent=category==='All'?'Selected work.':category+'.';
- $('galleryIntro').textContent=category==='All'?'An exploration of quiet places, materials and light.':category==='Land & light'?'Imagined landscapes and their changing atmospheric layers.':category==='Built forms'?'Studies in constructed space, rhythm and shadow.':'Visual studies of shape, balance and composition.';
- $('galleryEmpty').classList.toggle('hidden',all.length>0);$('galleryContent').classList.toggle('hidden',!all.length);
- $('headerCount').textContent=all.length?fmt(selected+1)+' / '+fmt(all.length):'00 / 00';$('pager').textContent=$('headerCount').textContent;updateCounts();
- if(!all.length)return;
- const item=all[selected], next=all[(selected+1)%all.length];
- $('primaryArt').innerHTML=art(item);$('primaryCat').textContent=fmt(selected+1)+' — '+item.category;$('primaryTitle').textContent=item.title;$('primaryCard').setAttribute('aria-label','View '+item.title);
- $('secondaryCard').style.visibility=all.length>1?'visible':'hidden';$('secondaryArt').innerHTML=art(next);$('secondaryCat').textContent=next.category;$('secondaryTitle').textContent=next.title;$('secondaryCard').setAttribute('aria-label','View '+next.title);
- $('prev').disabled=$('next').disabled=all.length<2;
- $('thumbCount').textContent=fmt(all.length)+' studies';
- $('thumbGrid').innerHTML=all.map((w,i)=>'<button class="thumb" data-index="'+i+'" aria-current="'+(i===selected)+'" aria-label="Select '+escapeHTML(w.title)+'"><span class="thumb-art">'+art(w)+'</span><span class="thumb-name">'+escapeHTML(w.title)+'</span><span class="thumb-cat">'+escapeHTML(w.category)+'</span></button>').join('');
-}
-function openViewer(index){
- modalItems=list().slice();if(!modalItems.length)return;modalIndex=(index+modalItems.length)%modalItems.length;originFocus=document.activeElement;renderViewer();$('viewer').showModal();$('closeViewer').focus();
-}
-function renderViewer(){
- const w=modalItems[modalIndex];if(!w)return;$('viewerImage').innerHTML=art(w,'meet');$('viewerCat').textContent=w.category;$('viewerTitle').textContent=w.title;$('viewerDescription').textContent=w.description;$('viewerPager').textContent=fmt(modalIndex+1)+' / '+fmt(modalItems.length);$('viewerPrev').disabled=$('viewerNext').disabled=modalItems.length<2;
-}
-function viewerStep(delta){modalIndex=(modalIndex+delta+modalItems.length)%modalItems.length;renderViewer()}
-function renderEditor(){
- updateCounts();$('statWorks').textContent=fmt(works.length);$('statCats').textContent=fmt(new Set(works.map(w=>w.category)).size);$('statInquiries').textContent=fmt(inquiries.filter(m=>!m.read).length);
- $('editorGrid').innerHTML=works.length?works.map(w=>'<article class="editor-card"><div class="art">'+art(w)+'</div><div class="editor-card-meta"><div><strong>'+escapeHTML(w.title)+'</strong><span>'+escapeHTML(w.category)+'</span></div><button class="delete" data-delete="'+w.id+'" aria-label="Remove '+escapeHTML(w.title)+'">Remove</button></div></article>').join(''):'<p class="hint">No gallery examples. Add an artwork or reset the demo.</p>';
- $('inquiryList').innerHTML=inquiries.map(m=>'<article class="message-row '+(m.read?'':'unread')+'"><div class="message-header"><strong>'+escapeHTML(m.title)+'</strong><span class="badge">'+(m.read?'Read':'Unread')+'</span></div><p>'+escapeHTML(m.message)+'</p><button class="btn-secondary" data-read="'+m.id+'">'+(m.read?'Mark unread':'Mark read')+'</button></article>').join('');
-}
-function setEditorTab(t){editorTab=t;const gal=t==='gallery';$('galleryTab').setAttribute('aria-selected',String(gal));$('inquiryTab').setAttribute('aria-selected',String(!gal));$('galleryTab').tabIndex=gal?0:-1;$('inquiryTab').tabIndex=gal?-1:0;$('editorGalleryPanel').classList.toggle('hidden',!gal);$('editorInquiryPanel').classList.toggle('hidden',gal)}
-function editorMessage(text){$('editorStatus').textContent=text;$('editorStatus').classList.add('show')}
-document.addEventListener('click',e=>{
- const bt=e.target.closest('button');if(!bt)return;
- if(bt.dataset.category){selectCategory(bt.dataset.category);return}
- if(bt.dataset.view){show(bt.dataset.view);return}
- if(bt.dataset.index!==undefined){selected=Number(bt.dataset.index);renderGallery();$('primaryCard').focus();return}
- if(bt.dataset.delete){const idx=works.findIndex(w=>w.id===Number(bt.dataset.delete));if(idx>=0){works.splice(idx,1);renderEditor();editorMessage('Synthetic artwork removed from this session.');}return}
- if(bt.dataset.read){const m=inquiries.find(x=>x.id===Number(bt.dataset.read));if(m){m.read=!m.read;renderEditor();editorMessage(m.read?'Marked as read.':'Marked as unread.');}return}
-});
-$('home').addEventListener('click',e=>{e.preventDefault();selectCategory('All')});
-$('primaryCard').addEventListener('click',()=>openViewer(selected));
-$('secondaryCard').addEventListener('click',()=>openViewer(selected+1));
-$('prev').addEventListener('click',()=>galleryStep(-1));$('next').addEventListener('click',()=>galleryStep(1));$('indexLink').addEventListener('click',()=>$('collectionIndex').scrollIntoView({block:'start'}));
-$('closeViewer').addEventListener('click',()=>$('viewer').close());
-$('viewer').addEventListener('close',()=>{if(originFocus&&originFocus.isConnected)originFocus.focus()});
-$('viewer').addEventListener('click',e=>{if(e.target===$('viewer'))$('viewer').close()});
-$('viewerPrev').addEventListener('click',()=>viewerStep(-1));$('viewerNext').addEventListener('click',()=>viewerStep(1));
-document.addEventListener('keydown',e=>{if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;if($('viewer').open){e.preventDefault();viewerStep(e.key==='ArrowLeft'?-1:1)}else if(view==='gallery'&&!['INPUT','TEXTAREA','SELECT','BUTTON'].includes(document.activeElement.tagName)){e.preventDefault();galleryStep(e.key==='ArrowLeft'?-1:1)}});
-let touchX=0;$('viewerImage').addEventListener('touchstart',e=>{touchX=e.changedTouches[0].screenX},{passive:true});$('viewerImage').addEventListener('touchend',e=>{let dx=e.changedTouches[0].screenX-touchX;if(Math.abs(dx)>45)viewerStep(dx>0?-1:1)},{passive:true});
-$('fillExample').addEventListener('click',()=>{$('contactName').value='Sample visitor';$('contactEmail').value='visitor@example.test';$('contactMessage').value='This is an illustrative inquiry about a visual study.'});
-$('contactForm').addEventListener('submit',e=>{e.preventDefault();inquiries.push({id:++counter,title:'New simulated inquiry',message:'A sample contact interaction was completed in this browser session. Entered details are not retained.',read:false});e.target.reset();$('contactStatus').classList.add('show')});
-$('galleryTab').addEventListener('click',()=>setEditorTab('gallery'));$('inquiryTab').addEventListener('click',()=>setEditorTab('inquiry'));
-document.querySelector('.editor-tabs').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();let t=editorTab==='gallery'?'inquiry':'gallery';setEditorTab(t);$(t==='gallery'?'galleryTab':'inquiryTab').focus()}});
-$('editorAdd').addEventListener('submit',e=>{e.preventDefault();const title=$('newTitle').value.trim();if(!title)return;works.push({id:++counter,title,category:$('newCat').value,type:$('newArt').value,tone:counter%3,description:'A synthetic example added in this demo session.'});e.target.reset();renderEditor();editorMessage('New synthetic artwork added. Return to the portfolio to browse it.')});
-$('resetDemo').addEventListener('click',()=>{works=copy(catalog);inquiries=copy(defaultInquiries);selected=0;category='All';counter=100;renderEditor();editorMessage('Fictional examples restored.');});
-$('aboutArt').innerHTML=art({type:'abstract',tone:1});setEditorTab('gallery');show('gallery',false);
-})();
-</script>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">Fabio Danese</div>
+
+            <nav class="navigation">
+                <div class="nav-section">
+                    <div class="nav-label">Portfolio</div>
+                    <div class="nav-items">
+                        <div class="nav-item" data-section="food" data-type="gallery">
+                            <div class="nav-item-name">Food</div>
+                            <div class="nav-count">24 progetti</div>
+                        </div>
+                        <div class="nav-item active" data-section="architecture" data-type="gallery">
+                            <div class="nav-item-name">Architettura</div>
+                            <div class="nav-count">15 progetti</div>
+                        </div>
+                        <div class="nav-item" data-section="stilllife" data-type="gallery">
+                            <div class="nav-item-name">Still Life</div>
+                            <div class="nav-count">18 progetti</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nav-section">
+                    <div class="nav-label">Informazioni</div>
+                    <div class="nav-items">
+                        <div class="nav-item" data-section="about" data-type="info">
+                            <div class="nav-item-name">Chi Sono</div>
+                        </div>
+                        <div class="nav-item" data-section="contact" data-type="info">
+                            <div class="nav-item-name">Contatti</div>
+                        </div>
+                        <div class="nav-item" data-section="collaborations" data-type="info">
+                            <div class="nav-item-name">Clienti</div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button class="arrow-btn" id="prevBtn">←</button>
+                <button class="arrow-btn" id="nextBtn">→</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <h1 class="page-title" id="pageTitle">COLLECTIONS</h1>
+                <div class="pagination" id="paginationEl">
+                    <span class="page-current" id="pageCurrent">01</span>
+                    <span class="page-separator">/</span>
+                    <span class="page-total" id="pageTotal">15</span>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <!-- Gallery View -->
+                <div class="gallery-view" id="galleryView">
+                    <div class="main-image-card">
+                        <img class="card-image" id="mainImage" src="https://fabiodanese.com/uploads/1/4/0/6/140665937/interni-1_orig.jpg" alt="Project">
+                        <div class="card-overlay"></div>
+                        <div class="card-info">
+                            <div class="project-meta">
+                                <div class="project-info-left">
+                                    <div class="project-category" id="projectCategory">Architettura</div>
+                                    <div class="project-title" id="projectTitle">Interni Moderni</div>
+                                </div>
+                                <div class="photographer-badge">
+                                    <div class="photographer-avatar">FD</div>
+                                    <div class="photographer-name">Fabio Danese</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="secondary-image-card">
+                        <img class="card-image" id="secondaryImage" src="https://fabiodanese.com/uploads/1/4/0/6/140665937/food-4_orig.jpg" alt="Secondary">
+                    </div>
+                </div>
+
+                <!-- About View -->
+                <div class="info-view" id="aboutView">
+                    <div class="info-container">
+                        <div class="about-content">
+                            <div class="about-image-wrapper">
+                                <div class="about-image">
+                                    <img src="https://fabiodanese.com/uploads/1/4/0/6/140665937/published/fd.jpg?1751274791" alt="Fabio Danese">
+                                </div>
+                            </div>
+                            <div class="about-text">
+                                <h2>Fotografo<br>Professionista</h2>
+                                <p>
+                                    <strong>Sono Fabio</strong>, fotografo di Trieste specializzato in food, architettura e still life. 
+                                    La mia passione è lo studio della luce e il suo utilizzo per creare scatti suggestivi.
+                                </p>
+                                <p>
+                                    Ogni fotografia è una sfida per catturare l'essenza del soggetto attraverso giochi 
+                                    di luce e ombra, ispirandomi al grande maestro Caravaggio. Il mio stile, che amo 
+                                    definire "dark minimal", combina un'estetica raffinata con una profondità emotiva.
+                                </p>
+                                <p>
+                                    Lavoro con i miei clienti con empatia, ascoltando attentamente le loro esigenze e 
+                                    cercando sempre di soddisfare le loro richieste. La mia missione è trasformare ogni 
+                                    progetto in un'opera d'arte visiva che parli da sé, prima di consegnarlo.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact View -->
+                <div class="info-view" id="contactView">
+                    <div class="info-container">
+                        <div class="contact-content">
+                            <div class="contact-intro">
+                                <h2>Iniziamo<br>un Progetto</h2>
+                                <p>
+                                    Se hai piacere anche solo di bere un caffè (o un calice) scrivimi! 
+                                    Sarò più che contento di ascoltare la tua idea.
+                                </p>
+                                <div class="contact-details">
+                                    <div class="contact-item">
+                                        <div class="contact-label">Telefono</div>
+                                        <div class="contact-value"><a href="tel:+393519621475">+39 351 962 1475</a></div>
+                                    </div>
+                                    <div class="contact-item">
+                                        <div class="contact-label">Email</div>
+                                        <div class="contact-value"><a href="mailto:fd@fabiodanese.com">fd@fabiodanese.com</a></div>
+                                    </div>
+                                    <div class="contact-item">
+                                        <div class="contact-label">Sito Web</div>
+                                        <div class="contact-value"><a href="https://www.fabiodanese.com" target="_blank" rel="noopener noreferrer">www.fabiodanese.com</a></div>
+                                    </div>
+                                    <div class="contact-item">
+                                        <div class="contact-label">Location</div>
+                                        <div class="contact-value">Trieste, Italia</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <form class="contact-form" onsubmit="return handleSubmit(event)" autocomplete="off">
+                                <div class="form-group">
+                                    <label class="form-label" for="name">Nome *</label>
+                                    <input type="text" id="name" class="form-input" placeholder="Nome dimostrativo" autocomplete="off" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="email">Email *</label>
+                                    <input type="email" id="email" class="form-input" placeholder="demo@example.test" autocomplete="off" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" for="message">Messaggio *</label>
+                                    <textarea id="message" class="form-textarea" placeholder="Testo di esempio — nessun invio o salvataggio dei dati personali" required></textarea>
+                                </div>
+                                <button type="submit" class="form-button">Simula Messaggio</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Collaborations View -->
+                <div class="info-view" id="collaborationsView">
+                    <div class="info-container">
+                        <div class="collaborations-content">
+                            <h2>Clienti</h2>
+                            <p class="subtitle">
+                                Ho avuto il piacere di lavorare con clienti eccellenti, creando contenuti visivi 
+                                che raccontano le loro storie uniche.
+                            </p>
+
+                            <div class="clients-grid">
+                                <div class="client-card">
+                                    <div class="client-name">Joia</div>
+                                </div>
+                                <div class="client-card">
+                                    <div class="client-name">Al Petes</div>
+                                </div>
+                                <div class="client-card">
+                                    <div class="client-name">Bollicina Veneta</div>
+                                </div>
+                                <div class="client-card">
+                                    <div class="client-name">Tommaseo</div>
+                                </div>
+                                <div class="client-card">
+                                    <div class="client-name">Shij</div>
+                                </div>
+                                <div class="client-card">
+                                    <div class="client-name">Blu 19</div>
+                                </div>
+                                <div class="client-card">
+                                    <div class="client-name">The Modernist</div>
+                                </div>
+                                <div class="client-card">
+                                    <div class="client-name">AC Wohnen</div>
+                                </div>
+                            </div>
+
+                            <div class="testimonial">
+                                <p class="testimonial-text">
+                                    "Fabio ha saputo catturare perfettamente l'essenza della nostra cucina. 
+                                    Le sue fotografie sono opere d'arte che raccontano ogni piatto con eleganza e passione."
+                                </p>
+                                <p class="testimonial-author">— Ristorante Joia</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Portfolio data
+        const portfolioData = {
+            food: {
+                projects: [
+                    {
+                        title: 'Joia Restaurant',
+                        category: 'Fine Dining',
+                        mainImage: 'https://fabiodanese.com/uploads/1/4/0/6/140665937/joia-20.jpg',
+                        secondaryImage: 'https://fabiodanese.com/uploads/1/4/0/6/140665937/food-joia-42_orig.jpg'
+                    },
+                    {
+                        title: 'Al Petes',
+                        category: 'Food Photography',
+                        mainImage: 'https://fabiodanese.com/uploads/1/4/0/6/140665937/al-petes-20_orig.jpg',
+                        secondaryImage: 'https://fabiodanese.com/uploads/1/4/0/6/140665937/joia-3_orig.jpg'
+                    },
+                    {
+                        title: 'Piatti Gourmet',
+                        category: 'Fine Dining',
+                        mainImage: 'https://fabiodanese.com/uploads/1/4/0/6/140665937/food-4_orig.jpg',
+                        secondaryImage: 'https://fabiodanese.com/uploads/1/4/0/6/140665937/joia-20_orig.jpg'
+                    }
+                ],
+                total: 24
+            },
+            architecture: {
+                projects: [
+                    {
+                        title: 'Interni Moderni',
+                        category: 'Architettura',
+                        mainImage: 'https://fabiodanese.com/uploads/1/4/0/6/140665937/interni-1_orig.jpg',
+                        secondaryImage: 'https://fabiodanese.com/uploads/1/4/0/6/140665937/food-4_orig.jpg'
+                    },
+                    {
+                        title: 'Design Contemporaneo',
+                        category: 'Architettura Moderna',
+                        mainImage: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800&q=80',
+                        secondaryImage: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=600&q=80'
+                    }
+                ],
+                total: 15
+            },
+            stilllife: {
+                projects: [
+                    {
+                        title: 'Bollicina Veneta',
+                        category: 'Still Life',
+                        mainImage: 'https://fabiodanese.com/uploads/1/4/0/6/140665937/bollicina-veneta-magnum_orig.jpg',
+                        secondaryImage: 'https://fabiodanese.com/uploads/1/4/0/6/140665937/joia-20.jpg'
+                    },
+                    {
+                        title: 'Prodotti Premium',
+                        category: 'Product Photography',
+                        mainImage: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80',
+                        secondaryImage: 'https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=600&q=80'
+                    }
+                ],
+                total: 18
+            }
+        };
+
+        // State
+        let currentSection = 'architecture';
+        let currentType = 'gallery';
+        let currentIndex = 0;
+
+        // Elements
+        const navItems = document.querySelectorAll('.nav-item');
+        const pageTitle = document.getElementById('pageTitle');
+        const paginationEl = document.getElementById('paginationEl');
+        const galleryView = document.getElementById('galleryView');
+        const aboutView = document.getElementById('aboutView');
+        const contactView = document.getElementById('contactView');
+        const collaborationsView = document.getElementById('collaborationsView');
+        const mainImage = document.getElementById('mainImage');
+        const secondaryImage = document.getElementById('secondaryImage');
+        const projectCategory = document.getElementById('projectCategory');
+        const projectTitle = document.getElementById('projectTitle');
+        const pageCurrent = document.getElementById('pageCurrent');
+        const pageTotal = document.getElementById('pageTotal');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+
+        // Update view
+        function updateView() {
+            if (currentType === 'gallery') {
+                galleryView.style.display = 'flex';
+                aboutView.classList.remove('active');
+                contactView.classList.remove('active');
+                collaborationsView.classList.remove('active');
+                paginationEl.style.display = 'flex';
+                pageTitle.textContent = 'COLLECTIONS';
+                updateProject();
+            } else {
+                galleryView.style.display = 'none';
+                aboutView.classList.remove('active');
+                contactView.classList.remove('active');
+                collaborationsView.classList.remove('active');
+                paginationEl.style.display = 'none';
+
+                if (currentSection === 'about') {
+                    aboutView.classList.add('active');
+                    pageTitle.textContent = 'CHI SONO';
+                } else if (currentSection === 'contact') {
+                    contactView.classList.add('active');
+                    pageTitle.textContent = 'CONTATTI';
+                } else if (currentSection === 'collaborations') {
+                    collaborationsView.classList.add('active');
+                    pageTitle.textContent = 'CLIENTI';
+                }
+            }
+        }
+
+        // Update project
+        function updateProject() {
+            const project = portfolioData[currentSection].projects[currentIndex];
+            const total = portfolioData[currentSection].total;
+
+            mainImage.src = project.mainImage;
+            secondaryImage.src = project.secondaryImage;
+            projectCategory.textContent = project.category;
+            projectTitle.textContent = project.title;
+
+            const actualIndex = Math.floor(currentIndex * (total / portfolioData[currentSection].projects.length)) + 1;
+            pageCurrent.textContent = String(actualIndex).padStart(2, '0');
+            pageTotal.textContent = String(total);
+        }
+
+        // Navigation
+        navItems.forEach(item => {
+            item.addEventListener('click', () => {
+                navItems.forEach(i => i.classList.remove('active'));
+                item.classList.add('active');
+
+                currentSection = item.dataset.section;
+                currentType = item.dataset.type;
+                currentIndex = 0;
+
+                updateView();
+            });
+        });
+
+        function nextProject() {
+            if (currentType !== 'gallery') return;
+            const max = portfolioData[currentSection].projects.length - 1;
+            currentIndex = currentIndex >= max ? 0 : currentIndex + 1;
+            updateProject();
+        }
+
+        function prevProject() {
+            if (currentType !== 'gallery') return;
+            const max = portfolioData[currentSection].projects.length - 1;
+            currentIndex = currentIndex <= 0 ? max : currentIndex - 1;
+            updateProject();
+        }
+
+        prevBtn.addEventListener('click', prevProject);
+        nextBtn.addEventListener('click', nextProject);
+
+        // Keyboard
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') prevProject();
+            if (e.key === 'ArrowRight') nextProject();
+        });
+
+        // Form submit
+        function handleSubmit(e) {
+            e.preventDefault();
+
+            // Public portfolio demonstration: never send or store visitor details.
+            let messages = JSON.parse(localStorage.getItem('photographyPortfolioDemo:messages')) || [];
+            messages.push({
+                id: Date.now(),
+                name: 'Visitatore demo',
+                email: 'demo@example.test',
+                message: 'Esempio di richiesta generato dalla simulazione del modulo.',
+                date: new Date().toLocaleDateString('it-IT'),
+                read: false
+            });
+            localStorage.setItem('photographyPortfolioDemo:messages', JSON.stringify(messages));
+
+            alert('Simulazione completata: nessun messaggio inviato e nessun dato personale conservato.');
+            e.target.reset();
+            return false;
+        }
+
+        // Parallax
+        let mouseX = 0, mouseY = 0, currentX = 0, currentY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = (e.clientX / window.innerWidth - 0.5) * 15;
+            mouseY = (e.clientY / window.innerHeight - 0.5) * 15;
+        });
+
+        function animate() {
+            currentX += (mouseX - currentX) * 0.1;
+            currentY += (mouseY - currentY) * 0.1;
+
+            const mainCard = document.querySelector('.main-image-card');
+            const secondaryCard = document.querySelector('.secondary-image-card');
+
+            if (mainCard && galleryView.style.display !== 'none') {
+                mainCard.style.transform = `translate(${currentX}px, ${currentY}px)`;
+                if (secondaryCard) {
+                    secondaryCard.style.transform = `translate(${currentX * 1.3}px, ${currentY * 1.3}px)`;
+                }
+            }
+
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+        updateView();
+
+        // Touch controls per mobile
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        const mainImageCard = document.querySelector('.main-image-card');
+
+        mainImageCard.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        mainImageCard.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        }, { passive: true });
+
+        function handleSwipe() {
+            const swipeThreshold = 50; // minimo swipe di 50px
+
+            if (currentType !== 'gallery') return;
+
+            if (touchStartX - touchEndX > swipeThreshold) {
+                // Swipe verso sinistra -> prossima immagine
+                nextProject();
+            }
+
+            if (touchEndX - touchStartX > swipeThreshold) {
+                // Swipe verso destra -> immagine precedente
+                prevProject();
+            }
+        }
+    </script>
 </body>
 </html>
