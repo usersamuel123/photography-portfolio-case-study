@@ -28,3 +28,10 @@ HTML, CSS and JavaScript; local browser storage for prototype administration. Th
 
 ### Portfolio note
 This is an anonymized case study by Samuele Giovanni Lana. The original source, photos, identity, client details, private messages and any credentials remain unpublished. The diagram is an explanatory abstraction, not a screenshot or a deployable copy of the original project.
+
+### Selected work
+- [Photography portfolio](https://github.com/usersamuel123/photography-portfolio-case-study)
+- [Real estate platform](https://github.com/usersamuel123/real-estate-platform-case-study)
+- [Luxury property design](https://github.com/usersamuel123/luxury-property-design-case-study)
+- [Salon appointment system](https://github.com/usersamuel123/salon-booking-case-study)
+- [CRM workspace](https://github.com/usersamuel123/crm-workspace-case-study)
