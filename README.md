@@ -1,48 +1,40 @@
-# Photography portfolio
+# Fabio Danese — Photography portfolio
 
-**01 / Editorial web design · frontend architecture · interactive prototype**
+**01 / Editorial web design · frontend architecture · interactive original prototype**
 
-An image-first digital portfolio concept for an independent photographer, pairing a curated public gallery with a lightweight editorial workspace. The original implementation explores visual storytelling, category-based browsing, image-focused navigation and browser-local content administration.
+A visual-first website concept for an independent photographer, pairing a curated public gallery with a lightweight editorial workspace.
 
-> **Portfolio disclosure:** The images below are original, anonymized illustrative reconstructions, not screenshots of the private project. Artwork, placeholder labels, brand marks and sample metrics have been created specifically for this case study. The original implementation and media remain unpublished.
+> **Portfolio disclosure:** This repository contains the original public-facing frontend of the private prototype, with its existing visual design, brand presentation, copy and public image URL references retained. It is an unofficial portfolio demonstration, not the photographer's official website or a claim that the prototype was deployed for a client. Authentication, contact submissions and private example records have been adapted for public demonstration; no production backend, real inbox or credentials are included.
 
-## Visual studies
+## Explore the original frontend
 
-### 01 — Public experience
+- [Open the navigable portfolio](https://usersamuel123.github.io/photography-portfolio-case-study/)
+- [Open the demo editor](https://usersamuel123.github.io/photography-portfolio-case-study/login.html)
+- [View the original public portfolio HTML](index.html)
+- [View the demonstration login](login.html)
+- [View the gallery management prototype](dashboard.html)
 
-![Anonymized illustrative reconstruction of the desktop and mobile photography portfolio interface](docs/visuals/01-public-experience.svg)
-
-*Illustration of the public interface's visual hierarchy: a persistent navigation area, expressive serif headings, asymmetrical image composition and a simplified mobile browsing experience. All artwork is synthetic.*
-
-### 02 — Editor workspace
-
-![Anonymized illustrative reconstruction of the gallery editor and content management prototype](docs/visuals/02-editor-workspace.svg)
-
-*Illustration of the separate content-management prototype. All numbers, artwork, collection names and example controls are non-client sample content; this is not a production dashboard.*
+The website is a static HTML/CSS/JavaScript prototype. The public portfolio preserves the original composition and interaction logic; the editor is an isolated, browser-local demonstration.
 
 ## The design challenge
 
 Photography is the primary content, not decoration. A portfolio should let each collection establish its own visual rhythm while providing enough contextual navigation to help visitors move between subjects and individual projects. The same product also needs a distinct editing surface where administrative density can take priority over public presentation.
 
-The challenge was to balance two different interface purposes:
-
 | Public gallery | Editorial workspace |
 | :--- | :--- |
 | Visual exploration and creative identity | Content organization and operational clarity |
-| Large imagery, expressive typography | Familiar navigation, cards and status cues |
-| Collection browsing, lightbox, contact | Gallery maintenance and message review |
+| Large imagery and expressive typography | Familiar navigation, cards and status cues |
+| Collection browsing, lightbox, contact | Gallery maintenance and sample-message review |
 
 ## Design language and UX rationale
 
-The following observations are based on the private prototype's non-sensitive structure and styling. The illustrations interpret those ideas rather than copying the original layout assets.
-
-- **Editorial typography.** Cormorant Garamond establishes expressive, large-scale display headings; Inter provides a more compact reading layer for navigation, labels and controls.
-- **Restrained colour.** Neutral light surfaces, charcoal typography and muted metallic accents allow image content to establish the main visual tone. Colour stays subordinate to composition.
-- **Asymmetrical image composition.** A dominant image is paired with a smaller secondary image on wide screens. Position, scale and a restrained amount of overlap create a sense of editorial sequencing without treating every item as an identical catalogue card.
-- **Progressive metadata.** The private prototype includes hover-triggered project metadata, allowing the default presentation to be quiet while providing contextual details on interaction. The hover treatment alone should not be treated as proof of full accessibility.
-- **Adaptive navigation.** On smaller screens the side navigation shifts to a horizontally scrollable top arrangement; the secondary image gives way to a focused primary image. Touch handling and viewport-specific media queries are present in the implementation.
-- **Focused viewing.** The full-screen lightbox reduces competing interface elements when a visitor wants to inspect the image itself. The prototype includes keyboard and touch event handling, though comprehensive accessibility and usability testing has not been established.
-- **Clear editor boundary.** Administration is represented separately from the public portfolio, rather than exposing content controls in the public-facing gallery.
+- **Editorial typography:** Cormorant Garamond establishes expressive, large-scale display headings; Inter supports navigation, labels and controls.
+- **Restrained colour:** neutral light surfaces, charcoal typography and muted metallic accents allow image content to establish the main visual tone.
+- **Asymmetrical composition:** a dominant image pairs with a secondary image on wide screens; proportion and overlap create editorial sequencing instead of an identical catalogue grid.
+- **Progressive metadata:** project metadata appears through interactive treatments. The presentation remains quiet until the visitor engages with a project.
+- **Adaptive navigation:** on smaller screens, the vertical sidebar shifts to a scrollable top arrangement and the secondary image gives way to a focused primary image.
+- **Focused viewing:** the full-screen image viewer reduces other interface elements. Keyboard and touch navigation are included in the original implementation.
+- **Editor separation:** the editor prototype is distinct from the visitor-facing portfolio, keeping administrative concerns out of the public interface.
 
 ## Information architecture
 
@@ -50,70 +42,61 @@ The following observations are based on the private prototype's non-sensitive st
 flowchart TD
     V[Visitor] --> P[Public portfolio]
     P --> C[Collections]
-    C --> G[Gallery and image viewer]
-    G --> L[Lightbox]
+    C --> G[Gallery]
+    G --> L[Image lightbox]
     P --> I[About and contact information]
-    I --> E[Contact interaction]
-    A[Editor] --> S[Sign-in prototype]
+    I --> E[Simulated contact interaction]
+    A[Editor preview] --> S[Demo entry]
     S --> D[Management workspace]
-    D --> U[Upload and categorize gallery content]
-    D --> M[Review messages]
-    D --> R[Review gallery and projects]
+    D --> U[Local image and project examples]
+    D --> M[Review synthetic messages]
 ```
 
 ### Visitor journey
 
-1. **Orient:** enter the visual portfolio and locate the collection navigation.
-2. **Explore:** switch subject groups or navigate between individual images.
-3. **Inspect:** open a focused image view and navigate within the collection.
-4. **Discover:** move to supporting information or contact interaction when the work creates interest.
+1. Locate the collection navigation and choose a photographic subject.
+2. Browse the original portfolio composition and switch between images.
+3. Open an image in a focused viewing mode.
+4. Explore supporting information and contact interaction. The contact form is a simulation and does not transmit or retain visitor details.
 
 ### Editorial journey
 
-1. Enter the separate sign-in prototype.
-2. Review overview information and open the gallery or message area.
-3. Select image content and assign a category through the upload interaction.
-4. Review the browser-local content state and maintain the collection.
-5. Review message state separately from the public gallery.
+1. Open the demonstration editor through the separate login page; no real username or password is required.
+2. Review overview information and open gallery or message areas.
+3. Add a local example image to a category and manage those examples.
+4. Review synthetic message state. The original implementation's local editor and public gallery are not represented as a synchronized production CMS.
 
 ## Implementation breakdown
 
-| Layer | Implementation observed |
+| Layer | Implementation |
 | :--- | :--- |
-| Frontend | Three HTML pages: public portfolio, sign-in prototype and editor dashboard |
-| Presentation | CSS custom properties, typography hierarchy, grid and flex layouts, media queries |
+| Frontend | Three HTML pages: public portfolio, demonstration login and editor dashboard |
+| Presentation | Original CSS custom properties, typography hierarchy, grid and flex layouts, media queries |
 | Gallery interaction | Vanilla JavaScript; category / navigation logic, image viewer, keyboard and touch listeners |
 | Administration | Category selection, file input with FileReader, gallery cards, removal controls and message read/unread states |
-| Persistence | Local browser storage in the prototype |
-| Deployment | No public live deployment or production back-end is claimed |
+| Persistence | Namespaced local browser storage for demo state only |
+| Deployment | Static frontend preview on GitHub Pages; no production backend or account system |
 
-The prototype demonstrates how the public portfolio and its accompanying management workflow could be represented without a full external CMS or production service. This separation is useful at the design-validation stage: information hierarchy and interactions can be explored before committing to a back-end model.
+## Public-release safeguards
 
-## What this does — and does not — establish
+- The original CSS and public visual references are preserved; no external photographs were downloaded or copied into this repository.
+- The login is a **demo entry**, not authentication. Credentials have been removed; the preview uses a generic local demonstration identity.
+- The sample inbox contains fictional entries only. Real contact details entered through the demonstration form are not retained, and no contact request is transmitted.
+- Example gallery files stay in the visitor's browser; no file is uploaded to an external server. Do not select private or confidential files.
+- Public-facing contact links, brand labels and visual material are shown as part of the source prototype. The case study does not imply official affiliation, endorsement, verified customer outcomes or a production launch.
 
-**Evidence available:** the reviewed private front-end files contain a responsive gallery presentation, lightweight editor screens, interactive browser logic and local state. The original visual assets and source are deliberately not distributed.
+## Limits and production next steps
 
-**Limits:** the browser-local sign-in and storage mechanisms are **prototype-only**, not production authentication or secure multi-user content storage. The UI does not establish a deployed CMS, file persistence across devices, real message delivery, or verified accessibility, conversion or performance metrics. The above diagrams are conceptual, not a production architecture or runnable copy.
+The original website is a design and frontend prototype, not an operating photography service. Browser-local state is unsuitable for production authentication, secure multi-user media storage or real customer communication. A production version would require server-side authorization, persistent media and metadata services, a secured contact workflow, accessibility review, responsive image optimization and verified release approval.
 
-If this were developed toward production, the next engineering work would include secure user authentication and authorization, server-side media and metadata persistence, accessibility review for touch and keyboard use, responsive image optimization, validation and error states, and a properly secured contact workflow.
+The externally hosted image references remain dependent on the original hosts, and those underlying photographs, brand elements and fonts remain subject to their respective owners' rights. The repository does not grant a licence to redistribute third-party assets.
 
-## Files in this public case study
+## Authorship and selected work
 
-- [Public experience illustration](docs/visuals/01-public-experience.svg)
-- [Editor workspace illustration](docs/visuals/02-editor-workspace.svg)
-
-Only the case-study documentation and original explanatory illustrations are included.
-
-## Privacy and authorship
-
-Portfolio case study by **Samuele Giovanni Lana**. The private implementation, identifying brand elements, original photographs, client details, messages, credentials, data and application source code are withheld. The public illustrations use newly created vector artwork and fictional example content, not a sanitized export of real records. No performance metrics, user outcomes, customer endorsement or production deployment are claimed.
-
-## Selected work
+Portfolio case study by **Samuele Giovanni Lana**.
 
 - [Photography portfolio](https://github.com/usersamuel123/photography-portfolio-case-study)
 - [Real estate platform](https://github.com/usersamuel123/real-estate-platform-case-study)
 - [Luxury property design](https://github.com/usersamuel123/luxury-property-design-case-study)
 - [Salon appointment system](https://github.com/usersamuel123/salon-booking-case-study)
 - [CRM workspace](https://github.com/usersamuel123/crm-workspace-case-study)
-
-[View the complete selected-work portfolio →](https://github.com/usersamuel123/real-estate-platform-case-study/blob/main/PORTFOLIO.md)
